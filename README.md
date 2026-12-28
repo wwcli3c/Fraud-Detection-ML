@@ -1,41 +1,35 @@
-# Fraud-Detection-ML
+# Anomaly Detection with Isolation Forest
 
-Fraud Detection 
+A minimal example of unsupervised anomaly detection, using unusual transaction amounts as the scenario. It shows how an Isolation Forest separates outliers without labelled fraud examples.
 
-Detect fraudulent credit card transactions using Isolation Forest.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 
+## The idea
 
-1 train_model.py
-# Train fraud detection model
-import pandas as pd
-from sklearn.ensemble import IsolationForest
-import joblib
+Fraud is rare and labels are often missing, which makes ordinary classification difficult. An Isolation Forest splits the data at random. Unusual points are separated in fewer splits than normal ones, so a short path marks a likely anomaly.
 
-# Sample data
-data = pd.DataFrame({"amount":[50,20,30,45,60,5000,40,35,25,7000]})
+## Result
 
-model = IsolationForest(contamination=0.2, random_state=42)
-model.fit(data[["amount"]])
+The script fits ten sample amounts and marks each as normal (`1`) or anomalous (`-1`). The two large amounts, 5000 and 7000, are flagged.
 
-joblib.dump(model, "fraud_model.pkl")
-print("Model is ready")
+![Output table with 5000 and 7000 marked as anomalies](Screenshot%202025-09-13%20024436.png)
 
-2 predict.py
-# Test the model
-import pandas as pd
-import joblib
+## Getting started
 
-model = joblib.load("fraud_model.pkl")
-new_data = pd.DataFrame({"amount":[40,8000,70,15000]})
+```bash
+git clone https://github.com/wwcli3c/Fraud-Detection-ML.git
+cd Fraud-Detection-ML
+pip install pandas numpy scikit-learn
+python code.py
+```
 
-new_data["prediction"] = model.predict(new_data[["amount"]])
-print(new_data)
+## Limitations
 
-3 requirements.txt
-pandas
-scikit-learn
-joblib
+This is a learning exercise, not a fraud detection system. It uses ten made-up values and one feature, the expected share of anomalies is set by hand, and the model is evaluated on the same data it was fitted to.
 
+## Next steps
 
-Detect fraudulent credit card transactions using Isolation Forest.
-
+- Train on a public, labelled credit card dataset with a held-out test set
+- Report precision, recall and PR-AUC, which suit imbalanced data
+- Compare with a supervised baseline such as gradient boosting
